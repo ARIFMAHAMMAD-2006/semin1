@@ -1,0 +1,38 @@
+import React, { useState } from "react";
+import "./Popup.css";
+
+const ProductPopup = () => {
+  const [selected, setSelected] = useState(null);
+  const products = [
+    { name: "Headphones", price: "₹1999", desc: "High-quality sound", img: "https://cdn.pixabay.com/photo/2016/11/29/10/07/headphones-1868612_1280.jpg" },
+    { name: "Smart Watch", price: "₹2499", desc: "Fitness & calls", img: "https://cdn.pixabay.com/photo/2016/11/29/03/49/apple-1867762_1280.jpg" },
+    { name: "Speaker", price: "₹1299", desc: "Portable sound", img: "https://cdn.pixabay.com/photo/2017/07/31/11/05/speaker-2554147_1280.jpg" },
+  ];
+
+  return (
+    <div className="store">
+      <h2>KL University Store</h2>
+      <div className="list">
+        {products.map((p, i) => (
+          <div key={i} className="card" onClick={() => setSelected(p)}>
+            <h3>{p.name}</h3><p>{p.price}</p><p>{p.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      {selected && (
+        <div className="popup">
+          <div className="box">
+            <button onClick={() => setSelected(null)}>✖</button>
+            <img src={selected.img} alt={selected.name} />
+            <h3>{selected.name}</h3>
+            <p>{selected.price}</p>
+            <p>{selected.desc}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default ProductPopup;
